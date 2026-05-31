@@ -1,0 +1,32 @@
+data:
+  max_samples: 180
+  split: train
+  train_manifest: assets/math_vqa_medium/manifest.jsonl
+model:
+  freeze_llm: true
+  freeze_vision: true
+  language_model: Qwen/Qwen2-0.5B-Instruct
+  lora: null
+  train_adapter: true
+  vision_encoder: google/vit-base-patch16-224
+processor:
+  ignore_index: -100
+  image_size: 224
+  max_length: 384
+  num_image_tokens: 49
+  num_tiles: 1
+  tile_overlap: 0.0
+seed: 42
+track: B_small_gpu_m3
+trainer:
+  device: mps
+  dtype: float32
+  global_batch_size: 8
+  gradient_checkpointing: false
+  learning_rate: 0.0002
+  local_batch_size: 1
+  max_steps: 5
+  num_train_epochs: 1
+  num_workers: 0
+  save_checkpoint_path: artifacts/adapter.safetensors
+  weight_decay: 0.0
